@@ -1,0 +1,71 @@
+<p-toast class="p-toast-icon-close" [closable]="false"></p-toast>
+<div class="container-fluid">
+  <div class="middle">
+    <div class="login-container">
+      <div class="div-1">
+        <img src="../assets/img/apymes3.png" alt="" class="image-container">
+      </div>
+
+      <div class="div-2 mt-2">
+        <div class="div-3 p-2 border-0">
+          <form [formGroup]="formLogin">
+            <br>
+            <div class="col-12 md:col-4">
+              <div class="p-inputgroup">
+                <span class="p-inputgroup-addon"><i class="pi pi-user"></i></span>
+                <input type="text" #username class="form-control form-control-sm" pInputText formControlName="user"
+                  placeholder="Username" autocomplete="false" (keydown)="onEnterPressed($event)">
+              </div>
+            </div>
+            <div class="col-12 md:col-4">
+              <div class="p-inputgroup">
+                <span class="p-inputgroup-addon mt-2"><i class="pi pi-lock"></i></span>
+                <input type="password" #password class="form-control form-control-sm mt-2" pInputText
+                  formControlName="passw" placeholder="Password" autocomplete="false">
+              </div>
+            </div>
+            <div class="col-12 md:col-4">
+              <div class="p-inputgroup mt-2">
+                <span class="p-inputgroup-addon"><i class="pi pi-mobile"></i></span>
+                <div class="field-checkbox">
+                  <p-checkbox name="group1" [binary]="true" [(ngModel)]="onChecked" inputId="ny" class="m-2"
+                    formControlName="acceso" (onChange)="onCheckboxChange($event)"></p-checkbox>
+                  <label class="mb-2" for="ny"> Acceso móvil</label>
+                </div>
+              </div>
+            </div>
+            <div class="btn">
+              <button pButton type="button" icon="pi pi-check-circle" label="Iniciar sesión" (click)="funcLogin()"
+                class="p-button-success mt-3" style="width: 100%;"></button>
+            </div>
+          </form>
+          <br>
+          <div class="contrato">
+            <i>Activación servicio: <br> Desde: 20-04-2026 hasta el 20-04-2027</i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p-toast key="confirm" position="bottom-center" styleClass="login-toast">
+    <ng-template pTemplate="message" let-message>
+      <div class="item">
+        <div class="lds-spinner">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+    </ng-template>
+  </p-toast>
+</div>

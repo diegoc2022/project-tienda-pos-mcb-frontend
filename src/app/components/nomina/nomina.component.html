@@ -1,0 +1,100 @@
+<p-toast></p-toast>
+<div class="container-fluid"> 
+    <div class="conten-ppal">
+        <p>Pago nómina:</p>
+        <form [formGroup]="data">
+            <div class="row mt-0"> 
+                <div class="col-3 field"> 
+                    <label for="codigo">Empleado</label>                 
+                    <p-dropdown [(ngModel)]="seleccionado" [options]="data_empleados" optionValue="cedula" placeholder="Elija empleado" optionLabel="nombre" [panelStyle]="{'max-height': '500px', 'overflow-x': 'auto'}" [showClear]="true" [style]="{'width':'24vw',height:'7vh'}" formControlName="ced_empleado" ></p-dropdown>                                   
+                </div>           
+                <div class="col-2 field ">         
+                    <label for="codigo">Valor a pagar</label>
+                    <p-inputNumber #gastos size="20" inputId="currency-us" currency="USD" locale="en-US" [style]="{'height':'7vh'}" formControlName="valor_pago" autocomplete="off"/>                 
+                </div> 
+                <div class="col-2 field"> 
+                    <label for="codigo">Concepto</label>                 
+                    <p-dropdown [(ngModel)]="seleccionado2" [options]="tipo_concepto" optionValue="code" placeholder="Elija un concepto" optionLabel="name" [panelStyle]="{'max-height': '500px', 'overflow-x': 'auto'}" [showClear]="true" [style]="{'width':'20vw',height:'7vh'}" formControlName="tipo_concepto" ></p-dropdown>                                   
+                </div>                     
+                <div class="col-5 field"></div>        
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-2 field ">         
+                    <label for="codigo">Fecha desde</label>
+                    <p-calendar [style]="{'width':'20vw','height':'7vh'}" formControlName="fecha_desde" placeholder="Seleccione una fecha" dateFormat="dd-mm-yy" [showClear]="true"  showIcon="true" (onSelect)="onDateSelect($event, 'fecha_desde')"></p-calendar>                 
+                </div>
+                <div class="col-2 field ">         
+                    <label for="codigo">Fecha hasta</label>
+                    <p-calendar [style]="{'width':'20vw','height':'7vh'}" formControlName="fecha_hasta" placeholder="Seleccione una fecha" dateFormat="dd-mm-yy" [showClear]="true" showIcon="true" (onSelect)="onDateSelect($event, 'fecha_hasta')"></p-calendar>                 
+                </div>                      
+                <div class="col-2 field">
+                    <label for="codigo">.</label>                  
+                    <div class="flex justify-center gap-4">
+                        <p-button label="Guardar" icon="pi pi-save" severity="success" [style]="{'width':'15vw','height':'7vh'}" (click)="funct_registra_nomina_c();"/>
+                    </div>
+                </div> 
+                <div class="col-6 field"></div>    
+            </div>
+        </form>
+        <hr>
+        <p>Consultar nómina:</p> 
+        <form [formGroup]="data2">       
+        <div class="row mt-0">
+            <div class="col-3 field"> 
+                <label for="codigo">Empleado</label>                 
+                <p-dropdown [(ngModel)]="seleccionado3" [options]="data_empleados" optionValue="cedula" placeholder="Elija empleado" optionLabel="nombre" [panelStyle]="{'max-height': '500px', 'overflow-x': 'auto'}" [showClear]="true" [style]="{'width':'24vw',height:'7vh'}" formControlName="cedula" (onChange)="funct_onchange($event);"></p-dropdown>                                   
+            </div>   
+            <div class="col-2 field">         
+                <label for="codigo">Fecha desde</label>
+                <p-calendar [style]="{'width':'17vw','height':'7vh'}" formControlName="fecha_d" placeholder="Seleccione una fecha" dateFormat="dd-mm-yy" [showClear]="true" showIcon="true"></p-calendar>                 
+            </div>
+            <div class="col-2 field">         
+                <label for="codigo">Fecha hasta</label>
+                <p-calendar [style]="{'width':'17vw','height':'7vh'}" formControlName="fecha_h" placeholder="Seleccione una fecha" dateFormat="dd-mm-yy" [showClear]="true" showIcon="true"></p-calendar>                 
+            </div>                      
+            <div class="col-2 field">                                 
+                <div class="flex justify-center gap-4">
+                    <label for="titulo">.</label> 
+                    <p-button label="Consultar nómina" icon="pi pi-search" severity="success" [style]="{'width':'15vw','height':'7vh'}" (click)="funct_retorna_pago_nomina_c();"/>
+                </div>                
+            </div>           
+            <div class="col-3 field"></div>      
+        </div>
+        </form>
+        <div class="row mt-2">
+            <div class="col-12 field">                      
+                <p-table #dt2 [value]="pago_nomina" selectionMode="single" styleClass="p-datatable-sm p-datatable-striped" class="custom-table"
+                [scrollable]="true" scrollHeight="28vh">>          
+                <ng-template pTemplate="header">
+                <tr>                        
+                    <th>Cédula</th>  
+                    <th>Nombre</th>                 
+                    <th>Fecha desde</th> 
+                    <th>Fecha hasta</th>  
+                    <th>Concepto</th> 
+                    <th>Valor pago</th>
+                                                             
+                </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-dataNomina>
+                    <tr>   
+                    <td>{{dataNomina.cedula}}</td>
+                    <td>{{nombre}}</td>                    
+                    <td>{{dataNomina.fecha_desde}}</td>
+                    <td>{{dataNomina.fecha_hasta}}</td>
+                    <td>{{dataNomina.concepto}}</td>
+                    <td>{{dataNomina.valor_pago | currency: 'USD'}}</td>                                                           
+                    </tr>    
+                    </ng-template>  
+                </p-table>                        
+                </div>
+            </div>
+            <div class="row mt-1">
+                <div class="col-12 field">
+                    <p>Total nómina: {{total_nomina | currency: 'USD'}}</p>
+                </div>
+            </div>
+    </div>
+</div>
+

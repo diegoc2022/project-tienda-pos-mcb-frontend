@@ -1,0 +1,98 @@
+<p-toast></p-toast>
+<div class="container-fluid">
+    <div class="conten-ppal">
+        <p>Consultar consumo cliente:</p>
+        <form [formGroup]="data">
+            <div class="row mt-2">
+                <div class="col-3 field">
+                    <label for="codigo">Cliente</label>
+                    <p-dropdown [options]="clientes" [(ngModel)]="seleccionado" optionValue="codigo_cliente"
+                        optionLabel="nombre" placeholder="Elija cliente"
+                        [panelStyle]="{'max-height': '520px', 'overflow-x': 'auto'}" [showClear]="true"
+                        [style]="{'width':'24vw',height:'6vh'}" formControlName="cliente"
+                        (onChange)="funct_retorna_one_cliente_c($event)"></p-dropdown>
+                </div>
+                <div class="col-2 field ">
+                    <label for="codigo">Id ventas</label>
+                    <input #codigo type="number" pInputText [style]="{'width':'16vw','height':'6vh'}"
+                        formControlName="codigo_venta" autocomplete="off" readonly>
+                </div>
+                <div class="col-2 field">
+                    <label for="codigo">.</label>
+                    <div class="flex justify-center gap-4">
+                        <p-button label="Consultar consumo" icon="pi pi-search" severity="success"
+                            [style]="{'width':'16vw','height':'6vh'}" (click)="funct_consulta_ventas_x_cliente();" />
+                    </div>
+                </div>
+                <div class="col-1 field">
+                    <label for="codigo">.</label>
+                    <div class="flex justify-center gap-4">
+                        <p-button label="Imprimir factura detalle" icon="pi pi-print" severity="warning"
+                            [style]="{'width':'18vw','height':'6vh'}" (click)="funct_imprime_factura_detalle();" />
+                    </div>
+                </div>
+                <div class="col-4 field"></div>
+            </div>
+        </form>
+        <div class="row mt-3">
+            <div class="col-12 field">
+                <p-table #dt2 [value]="ventas" selectionMode="single" styleClass="p-datatable-sm p-datatable-striped"
+                    [scrollable]="true" scrollHeight="60vh" [(selection)]="selectedProduct2" dataKey="codProd"
+                    [showCurrentPageReport]="true"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                    class="custom-table">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Id cliente</th>
+                            <th>Nombre cliente</th>
+                            <th class="centered">Id venta</th>
+                            <th>Estado id ventas</th>
+                            <th>Consumo</th>
+                            <th class="centered">Num pagos</th>
+                            <th>Total pagos realiz.</th>
+                            <th>Debe</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-dataVentas>
+                        <tr>
+                            <td>{{dataVentas.id_cliente}}</td>
+                            <td>{{dataVentas.nombre}}</td>
+                            <td class="centered">{{dataVentas.id_venta}}</td>
+                            <td>{{dataVentas.estado}}</td>
+                            <td>{{dataVentas.monto | currency: 'USD'}}</td>
+                            <td class="centered">{{num_pagos}}</td>
+                            <td>{{pagos | currency: 'USD'}}</td>
+                            <td>{{monto_restante | currency: 'USD'}}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+        <hr>
+        <p>Registrar pago cliente:</p>
+        <form [formGroup]="data2">
+            <div class="row mt-2">
+                <div class="col-2 field ">
+                    <label for="codigo">Valor a pagar</label>
+                    <input #codigo type="number" pInputText [style]="{'width':'16vw','height':'6vh'}"
+                        formControlName="valor_pago" autocomplete="off">
+                </div>
+                <div class="col-3 field">
+                    <label for="codigo">Concepto</label>
+                    <p-dropdown [options]="tipo_pago" [(ngModel)]="seleccionado2" optionValue="code"
+                        placeholder="Elija concepto pago" optionLabel="name"
+                        [panelStyle]="{'max-height': '500px', 'overflow-x': 'auto'}" [showClear]="true"
+                        [style]="{'width':'24vw',height:'6vh'}" formControlName="cod_tipo_pago"></p-dropdown>
+                </div>
+                <div class="col-3 field">
+                    <label for="codigo">.</label>
+                    <div class="flex justify-center gap-4">
+                        <p-button label="Guardar pago" icon="pi pi-save" severity="success"
+                            [style]="{'width':'15vw','height':'6vh'}" (click)="funct_registra_pagos_c();" />
+                    </div>
+                </div>
+                <div class="col-4 field"></div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+<p-toast></p-toast>
+<div class="container-fluid">
+    <div class="conten-ppal">
+        <p>Pagos detalles:</p>
+        <form [formGroup]="data">
+            <div class="row mt-2">
+                <div class="col-3 field">
+                    <label for="codigo">Cliente</label>
+                    <p-dropdown [options]="clientes" [(ngModel)]="seleccionado" optionValue="codigo_cliente"
+                        placeholder="Elija cliente" optionLabel="nombre"
+                        [panelStyle]="{'max-height': '500px', 'overflow-x': 'auto'}" [showClear]="true"
+                        [style]="{'width':'24vw',height:'6vh'}" formControlName="cliente"
+                        (onChange)="funct_onchange($event);"></p-dropdown>
+                </div>
+                <div class="col-2 field ">
+                    <label for="codigo">Id ventas</label>
+                    <input pInputText class="form-control form-control-sm" #codigo type="text"
+                        [style]="{'width':'16vw','height':'6vh'}" formControlName="codigo_venta"
+                        placeholder="Digite id ventas" autocomplete="off">
+                </div>
+                <div class="col-3 field">
+                    <label for="codigo">.</label>
+                    <div class="flex justify-center gap-4">
+                        <p-button label="Consultar" icon="pi pi-search" severity="success"
+                            [style]="{'width':'15vw','height':'6vh'}" (click)="funct_retornar_pagos_detalles();" />
+                    </div>
+                </div>
+                <div class="col-4 field"></div>
+            </div>
+        </form>
+        <div class="row mt-2">
+            <div class="col-12 field">
+                <p-table #dt2 [value]="pagos_detalle" styleClass="p-datatable-sm p-datatable-striped"
+                    class="custom-table" [tableStyle]="{ 'min-width':'50rem' }" [scrollable]="true" scrollHeight="68vh"
+                    [sortOrder]="1">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Id cliente</th>
+                            <th class="centered">Id venta</th>
+                            <th>Consumo actual</th>
+                            <th>Otros pagos realiz.</th>
+                            <th>Último pago realiz.</th>
+                            <th>Total pagos realiz.</th>
+                            <th>Debe</th>
+                            <th>Tipo pago</th>
+                            <th>Estado id ventas</th>
+                            <th>Fecha ult. pago</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-pagos>
+                        <tr>
+                            <td>{{pagos.cedula}}</td>
+                            <td class="centered">{{pagos.codigo_venta}}</td>
+                            <td>{{consumo_actual | currency: 'USD'}}</td>
+                            <td>{{pagos.otros_pagos | currency: 'USD'}}</td>
+                            <td>{{pagos.ultimo_pago | currency: 'USD'}}</td>
+                            <td>{{pagos.total_pagos | currency: 'USD'}}</td>
+                            <td>{{pagos.saldo_restante | currency: 'USD'}}</td>
+                            <td>{{pagos.tipo_pago }}</td>
+                            <td>{{pagos.estado }}</td>
+                            <td>{{pagos.fecha }}
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+<p-toast></p-toast>
+<div class="container-fluid"> 
+    <div class="conten-ppal">
+        <p>Consultar fcturas:</p>        
+        <form [formGroup]="data">
+        <div class="row mt-0">            
+            <div class="col-3 field ">         
+                <label for="codigo">Digite factura</label>
+                <input pInputText #codigo type="text" [style]="{'width':'24vw','height':'6vh'}" formControlName="factura" autocomplete="off">                 
+            </div>                           
+            <div class="col-2 field">
+                <label for="codigo">.</label>                  
+                <div class="flex justify-center gap-4">
+                    <p-button label="Consultar facturas" icon="pi pi-search" severity="info" [style]="{'width':'16vw','height':'6vh'}" (click)="funct_retorna_facturas_historico_c();"/>
+                </div>
+            </div>
+            <div class="col-2 field">
+                <label for="codigo">.</label>                  
+                <div class="flex justify-center gap-4">
+                    <p-button label="Eliminar facturas" icon="pi pi-times-circle" severity="danger" [style]="{'width':'15vw','height':'6vh'}" (click)="funct_elimina_factura_compras_c();"/>
+                </div>
+            </div>                   
+            <div class="col-5 field"></div>        
+        </div>
+    </form>
+    <hr>
+    <p>Detalle facturas:</p>  
+    <div class="row mt-2">
+    <div class="col-12 field">                      
+    <p-table #dt2 [value]="factura_detalle" scrollable="true" scrollHeight="50vh" selectionMode="single" styleClass="p-datatable-sm p-datatable-striped" class="custom-table">          
+        <ng-template pTemplate="header">
+        <tr>                            
+            <th>Codigo</th>
+            <th>Nombre</th>
+            <th>Precio unit.</th> 
+            <th class="centered">Cantidad</th>
+            <th>Subtotal</th>
+            <th>Desc.</th>  
+            <th>Iva</th>                    
+            <th>Icui</th> 
+            <th>Total fact.</th>  
+            <th>Fecha reg.</th>                                                    
+        </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-dataFactura>
+            <tr>           
+            <td>{{dataFactura.cod_producto}}</td> 
+            <td>{{dataFactura.descripcion}}</td>
+            <td>{{dataFactura.precio_unitario | currency: 'USD'}}</td>
+            <td class="centered">{{dataFactura.cantidad}}</td>
+            <td>{{dataFactura.subtotal | currency: 'USD'}}</td>
+            <td>{{dataFactura.total_descuento | currency: 'USD'}}</td>                   
+            <td>{{dataFactura.total_iva | currency: 'USD'}}</td>
+            <td>{{dataFactura.total_icui | currency: 'USD'}}</td>
+            <td>{{dataFactura.total_compras | currency: 'USD'}}</td>
+            <td>{{dataFactura.fecha_registro}}</td>
+            </tr>    
+            </ng-template>  
+        </p-table>                        
+        </div>
+    </div> 
+    <hr>
+    <div class="row mt-3">             
+        <div class="col-2 field">
+            <p>Subtotal: {{sub_total_factura | currency: 'USD'}}</p>
+        </div>
+        <div class="col-2 field">
+            <p>Total: desc.: {{total_descuento | currency: 'USD'}}</p>
+        </div>
+        <div class="col-2 field">
+            <p>Total iva: {{total_iva | currency: 'USD'}}</p>
+        </div>
+        <div class="col-2 field">
+            <p>Total icui: {{total_icui | currency: 'USD'}}</p>
+        </div>
+        <div class="col-2 field">
+            <p>Total fact.: {{total_factura | currency: 'USD'}}</p>
+        </div>
+        <div class="col-2 field"></div>          
+    </div>     
+</div>
+</div>
+

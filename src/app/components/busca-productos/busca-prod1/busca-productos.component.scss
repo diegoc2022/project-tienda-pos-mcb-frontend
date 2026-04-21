@@ -1,0 +1,158 @@
+/* Estilos adicionales para pantallas pequeñas (hasta 1366px de ancho) */
+@media screen and (max-width: 1366px) {
+  :host ::ng-deep .p-dialog {
+    width: 80% !important;
+    height: 89vh !important;
+    z-index: 1000 !important;
+  }
+
+  ::ng-deep .mi-dialogo .mi-dialog-header {
+    color: white;
+    background: #1e3c72;
+    background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+    background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+  }
+
+  ::ng-deep .p-dialogo .p-dialog-content {
+    background: #1e3c72;
+  }
+
+  :host ::ng-deep .p-datatable {
+    width: 100%; // Establece el ancho máximo
+    max-height: 61vh;
+    overflow-x: auto; // Habilita el desplazamiento horizontal       
+  }
+
+  .btn-position {
+    text-align: right;
+  }
+}
+
+@media screen and (max-width: 1440px) {
+  :host ::ng-deep .p-dialog {
+    width: 80% !important;
+    height: 85vh !important;
+    z-index: 1000 !important;
+  }
+
+  ::ng-deep .mi-dialogo .mi-dialog-header {
+    color: white;
+    background: #1e3c72;
+    background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+    background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+  }
+
+  ::ng-deep .p-dialogo .p-dialog-content {
+    background: #1e3c72;
+  }
+
+  :host ::ng-deep .p-datatable {
+    width: 100%; // Establece el ancho máximo
+    max-height: 61vh;
+    overflow-x: auto; // Habilita el desplazamiento horizontal       
+  }
+
+  .btn-position {
+    text-align: right;
+  }
+}
+
+/* Estilos para pantallas medianas y pequeñas (hasta 1600px de ancho) */
+@media screen and (min-width: 1600px) {
+  :host ::ng-deep .p-dialog {
+    width: 70% !important;
+    height: 78vh !important;
+    z-index: 1000 !important;
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-header {
+    color: white;
+    background: #1e3c72;
+    background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+    background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-content {
+    background: #1e3c72;
+  }
+
+  :host ::ng-deep .p-datatable {
+    max-width: 100%; // Establece el ancho máximo
+    max-height: 53vh;
+    overflow-x: auto; // Habilita el desplazamiento horizontal       
+  }
+
+  .btn-position {
+    text-align: right;
+    border-radius: 5px;
+    height: 25px;
+  }
+}
+
+/* Estilos para pantallas medianas y pequeñas (hasta 1600px de ancho) */
+@media screen and (min-width: 1920px) {
+  :host ::ng-deep .p-dialog {
+    width: 70% !important;
+    height: 72vh !important;
+    z-index: 1000 !important;
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-header {
+    color: white;
+    background: #1e3c72;
+    background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+    background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-content {
+    background: #1e3c72;
+  }
+
+  :host ::ng-deep .custom-table {
+    max-width: 100%; // Establece el ancho máximo
+    max-height: 50vh;
+    //overflow-x: auto; // Habilita el desplazamiento horizontal       
+  }
+
+  .btn-position {
+    text-align: right;
+    border-radius: 5px;
+  }
+
+}
+
+:host ::ng-deep .p-column-filter input {
+  height: 35px;
+  /* Ajusta la altura según lo necesites */
+  font-size: 15px;
+  /* También puedes ajustar el tamaño de la fuente */
+  padding: 4px;
+  /* Ajusta el padding si es necesario */
+  border: 1px solid blue;
+}
+
+.custom-table tr,
+td {
+  background-color: white;
+  /* Cambia el color de fondo del encabezado */
+  color: black;
+  /* Cambia el color del texto */
+  border: 1px solid rgb(160, 154, 154) !important;
+  height: 5px !important;
+}
+
+.custom-table th {
+  background-color: rgb(211, 205, 205);
+  /* Cambia el color de fondo del encabezado */
+  color: black;
+  /* Cambia el color del texto */
+  border: 1px solid rgb(160, 154, 154) !important;
+  height: 5px !important;
+}
+
+.centered {
+  text-align: center;
+  /* Centra el texto horizontalmente */
+  vertical-align: middle;
+  /* Centra el texto verticalmente */
+}

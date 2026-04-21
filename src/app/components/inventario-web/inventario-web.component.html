@@ -1,0 +1,164 @@
+<p-toast position="bottom-center"></p-toast>
+<div class="container-fluid">
+    <div class="conten-ppal">
+        <div id="qr-reader" style="width:100%;"></div>
+        <div class="row">
+            <div class="col-12 col-lg-3"></div>
+            <div class="col-12 col-lg-6 d-none d-md-block">
+                <h5>Ajuste de inventario:</h5>
+            </div>
+            <div class="col-12 col-lg-3"></div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12 col-lg-3"></div>
+            <div class="col-12 col-lg-6">
+                <form [formGroup]="formCodigo">
+                    <input type="text" pInputText class="codigo-input" placeholder="Lea código producto"
+                        [(ngModel)]="codigo_data" (keydown.enter)="funct_retorna_producto()" autofocus
+                        formControlName="codigo" />
+                </form>
+            </div>
+            <div class="col-12 col-lg-6"></div>
+        </div>
+
+        <div class="row mt-1">
+            <div class="col-12 col-lg-2 d-block d-md-none">
+                <button class="w-full4" *ngIf="!scannerRunning" (click)="activarScanner()">
+                    <i class="pi pi-camera"> Activar cámara</i>
+                </button>
+            </div>
+        </div>
+
+        <div class="row mt-1">
+            <div class="col-12 col-lg-3"></div>
+            <div class="col-12 col-lg-6">
+                <div class="card">
+                    <p-table [columns]="data" sortMode="multiple" selectionMode="single" class="custom-table"
+                        styleClass="p-datatable-sm" tableStyleClass="p-datatable-gridlines p-datatable-striped"
+                        [value]="data" [scrollable]="true" [(selection)]="selectedProduct1" dataKey="id"
+                        [tableStyle]="{'min-width': '25rem'}">
+
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="d-none d-md-block">Código</th>
+                                <th>Descripción</th>
+                                <th>Existencia</th>
+                            </tr>
+                        </ng-template>
+
+                        <ng-template pTemplate="body" let-rowData>
+                            <tr>
+                                <td class="d-none d-md-block">{{rowData[0].producto.codProd}}</td>
+                                <td>{{rowData[0].producto.descripcion}}</td>
+                                <td> {{rowData[0].producto.existencia}}</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+            <div class="col-12 col-lg-3"></div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12 col-lg-3"></div>
+            <div class="col-12 col-lg-6">
+                <form [formGroup]="formTipo">
+                    <p-dropdown [options]="opciones" [(ngModel)]="opcionSeleccionado" optionLabel="label"
+                        optionValue="value" placeholder="Elija tipo ajuste" styleClass="dropdown-responsive"
+                        appendTo="body" (onChange)="onOpcionChange($event)" formControlName="tipo" class="dropdown">
+                    </p-dropdown>
+                </form>
+            </div>
+            <div class="col-12 col-lg-3"></div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12 col-lg-3"></div>
+            <div class="col-12 col-lg-6">
+                <button class="w-full" (click)="showDialog()">
+                    <i class="pi pi-search"> Buscar producto</i>
+                </button>
+            </div>
+            <div class="col-12 col-lg-3"></div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12 col-lg-3"></div>
+            <div class="col-12 col-lg-6">
+                <button class="w-full3" (click)="limpiarPantalla()">
+                    <i class="pi pi-desktop"> Limpiar pantalla</i>
+                </button>
+            </div>
+            <div class="col-12 col-lg-3"></div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12 col-lg-3"></div>
+            <div class="col-12 col-lg-6">
+                <button class="w-full2" (click)="funct_actualiza_inventario()">
+                    <i class="pi pi-save"> Actualizar inventario</i>
+                </button>
+            </div>
+            <div class="col-12 col-lg-3"></div>
+        </div>
+    </div>
+
+    <p-dialog header={{name_ajuste}} [(visible)]="visible2" styleClass="mi-dialogo" [closable]="false">
+        <div class="card">
+            <div class="caja-2">
+                <div class="row">
+                    <div class="field col-12">
+                        <label for="titulo">Digite cantidad física</label>
+                        <form [formGroup]="formAjuste">
+                            <input #ajuste type="number" pInputText [style]="{'width':'100%','height':'5vh'}"
+                                formControlName="ajuste" autocomplete="off" autofocus />
+                        </form>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="field col-12">
+                        <p-button label="Cerrar" icon="pi pi-times-circle" severity="warning" [style]="{'width':'100%'}"
+                            (click)="closeDialog();" />
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="field col-12">
+                        <p-button label="Guardar" icon="pi pi-print" severity="success" [style]="{'width':'100%'}"
+                            (click)="funct_agrega_ajuste();" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </p-dialog>
+
+
+    <p-dialog header="Buscar producto" [modal]="true" [(visible)]="visible">
+        <div class="row align-items-start">
+            <p-table #dt1 [value]="dataBuscaProductos" selectionMode="single"
+                styleClass="p-datatable-sm p-datatable-striped" [scrollable]="false" scrollHeight="40vh"
+                [(selection)]="selectedProduct2" dataKey="codProd" [rows]="10" (onRowSelect)="onRowSelect($event)"
+                [paginator]="true" [rowsPerPageOptions]="[50,100]" [showCurrentPageReport]="true"
+                [tableStyle]="{ 'min-width':'30rem'}"
+                currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" class="custom-table">
+
+                <ng-template pTemplate="caption">
+                    <p-columnFilter type="text" field="descripcion" [showMenu]="false"
+                        [matchMode]="'contains'"></p-columnFilter>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 100px;">Descripción</th>
+                        <th style="width: 50px;">Existencia</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-dataProductos>
+                    <tr [pSelectableRow]="dataProductos">
+                        <td style="width: 50px;">{{dataProductos.descripcion}}</td>
+                        <td style="width: 100px;">{{dataProductos.existencia}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </p-dialog>
+</div>

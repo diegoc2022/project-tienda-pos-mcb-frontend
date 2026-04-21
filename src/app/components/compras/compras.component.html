@@ -1,0 +1,257 @@
+<p-toast></p-toast>
+<div class="container-fluid">
+  <div class="div-container">
+    <div class="row">
+      <div class="col-3 field">
+        <p>Formulario de compras:</p>
+      </div>
+      <div class="col-5 field"></div>
+      <div class="col-4 field">
+        <span class="pi pi-calendar-times"> Fecha:
+          {{fecha_actual}}
+        </span>
+      </div>
+    </div>
+
+    <form [formGroup]="formCompras">
+      <div class="div-content-1">
+        <div class="item-2">
+          <input #factura type="text" pInputText formControlName="factura" class="mi-input"
+            (keyup.enter)="on_enter_factura($event)" autocomplete="off" autofocus placeholder="Digite factura" />
+        </div>
+        <div class="item-2">
+          <p-dropdown #varios [(ngModel)]="seleccionado" [options]="tipo_compra" placeholder="Elija un concepto"
+            optionValue="code" optionLabel="name" [showClear]="true" formControlName="varios"
+            styleClass="mi-dropdown2"></p-dropdown>
+        </div>
+      </div>
+    </form>
+    <hr>
+
+    <form [formGroup]="formCompras2">
+      <div class="div-content-1">
+        <div class="item-2">
+          <input #codigo type="text" pInputText formControlName="codProd" placeholder="Lea código producto"
+            (keyup.enter)="on_enter_codigo_producto($event);" autocomplete="off" class="mi-input" />
+        </div>
+        <div class="item-2">
+          <input type="text" pInputText formControlName="descrip" autocomplete="off" placeholder="Descripción"
+            class="mi-input-2" />
+        </div>
+      </div>
+      <br>
+      <div class="div-content-1">
+        <div class="item-3">
+          <p-inputNumber #miInputNumber size="10" inputId="currency-us" mode="currency" currency="USD" locale="en-US"
+            formControlName="precio_und" (keyup.enter)="on_enter_precio_unitario($event)" autocomplete="off"
+            placeholder="Digite precio unitario" class="mi-numero" />
+        </div>
+        <div class="item-3">
+          <input #cantidad type="number" pInputText formControlName="cantidad" (keyup.enter)="on_enter_cantidad($event)"
+            autocomplete="off" placeholder="Digite cantidad" class="mi-input-3" />
+        </div>
+        <div class="item-3">
+          <p-inputNumber size="10" inputId="currency-us" mode="currency" currency="USD" locale="en-US"
+            formControlName="costo_sin_iva" (keyup.enter)="on_enter_sub_total($event)" autocomplete="off"
+            placeholder="Subtotal sin iva" class="mi-numero" />
+        </div>
+        <div class="item-3">
+          <input #desc type="number" pInputText formControlName="desc" (keyup.enter)="on_enter_descuento($event)"
+            placeholder="Digite descuento %" class="mi-input-3" />
+        </div>
+        <div class="item-3">
+          <p-inputNumber size="10" inputId="currency-us" mode="currency" currency="USD" locale="en-US"
+            formControlName="total_desc" placeholder="Total descuesto" class="mi-numero" />
+        </div>
+      </div>
+      <br>
+      <div class="div-content-1">
+        <div class="item-3">
+          <input #iva type="number" pInputText formControlName="iva" class="mi-input-3"
+            (keyup.enter)="on_enter_iva($event)" autocomplete="off" placeholder="Digite iva %" />
+        </div>
+        <div class="item-3">
+          <p-inputNumber inputId="currency-us" mode="currency" currency="USD" locale="en-US" formControlName="totaliva"
+            autocomplete="off" placeholder="Total iva" class="mi-numero" />
+        </div>
+        <div class="item-3">
+          <input #icui type="number" pInputText formControlName="icui" class="mi-input-3"
+            (keyup.enter)="on_enter_icui($event)" autocomplete="off" placeholder="Digite icui %" />
+        </div>
+        <div class="item-3">
+          <p-inputNumber inputId="currency-us" mode="currency" currency="USD" locale="en-US" formControlName="totalicui"
+            autocomplete="off" placeholder="Total icui" class="mi-numero" />
+        </div>
+        <div class="item-3">
+          <p-inputNumber size="10" inputId="currency-us" mode="currency" currency="USD" locale="en-US"
+            formControlName="total_costo" (keyup.enter)="on_enter_total_costo($event)" autocomplete="off"
+            placeholder="Costo total" class="mi-numero" />
+        </div>
+      </div>
+      <br>
+      <div class="div-content-1">
+        <div class="item-3">
+          <p-inputNumber size="13" inputId="currency-us" mode="currency" currency="USD" locale="en-US"
+            formControlName="costo_und" autocomplete="off" placeholder="Costo unidad" class="mi-numero" />
+        </div>
+        <div class="item-3">
+          <input #utilidad type="number" pInputText formControlName="utilidad" class="mi-input"
+            (keyup.enter)="on_enter_utilidad($event)" autocomplete="off" placeholder="Digite utilidad" />
+        </div>
+        <div class="item-3">
+          <p-inputNumber #precioVenta size="12" inputId="currency-us" mode="currency" currency="USD" locale="en-US"
+            formControlName="precioVenta" autocomplete="off" placeholder="Precio venta" class="mi-input" />
+        </div>
+      </div>
+    </form>
+    <hr>
+
+    <form [formGroup]="formCompras3">
+      <div class="div-content-1">
+        <div class="item-3">
+          <label for="titulo-8">Subtotal factura:</label>
+          <p-inputNumber size="17" inputId="currency-us" [(ngModel)]="sub_total_form_fact" mode="currency"
+            currency="USD" locale="en-US" formControlName="sub_total" class="mi-numero" autocomplete="off"
+            placeholder="Subtotal factura" />
+        </div>
+        <div class="item-3">
+          <label for="titulo-16">Total descuento:</label>
+          <p-inputNumber size="17" inputId="currency-us" [(ngModel)]="total_form_desc" mode="currency" currency="USD"
+            locale="en-US" formControlName="total_descuento" class="mi-numero" autocomplete="off" />
+        </div>
+        <div class="item-3">
+          <label for="titulo-8">Total iva:</label>
+          <p-inputNumber size="12" inputId="currency-us" [(ngModel)]="total_form_iva" mode="currency" currency="USD"
+            locale="en-US" formControlName="total_iva" autocomplete="off" class="mi-numero" placeholder="Total iva" />
+        </div>
+        <div class="item-3">
+          <label for="titulo-9">Total icui:</label>
+          <p-inputNumber size="12" inputId="currency-us" [(ngModel)]="total_form_icui" mode="currency" currency="USD"
+            locale="en-US" formControlName="total_icui" autocomplete="off" class="mi-numero" placeholder="Total icui" />
+        </div>
+        <div class="item-3">
+          <label for="titulo-7">Total factura:</label>
+          <p-inputNumber size="12" inputId="currency-us" [(ngModel)]="total_form_factura" mode="currency" currency="USD"
+            locale="en-US" formControlName="total_factura" autocomplete="off" class="mi-input-3"
+            placeholder="Total factura" />
+        </div>
+      </div>
+      <hr>
+      <div class="content-button">
+        <div class="item">
+          <p-button label="Ver detalle" styleClass="mr-2" icon="pi pi-book" styleClass="p-button-warning"
+            badge={{total_registros}} badgeClass="p-badge-primary" (click)="show_dialog()"></p-button>
+        </div>
+        <div class="item">
+          <button pButton pRipple type="button" [disabled]="habilitado" label="Agregar compra" icon="pi pi-folder-open"
+            class="p-button-raised p-button-success" (click)="funct_registra_compras();"></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-dialog header="Detalle factura" [(visible)]="display" [modal]="true" [draggable]="true" [resizable]="true"
+  [position]="'center'" class="mi-dialogo">
+  <div class="content-center">
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <p-table [columns]="products" sortMode="multiple" selectionMode="single" class="custom-table"
+            styleClass="p-datatable-sm" tableStyleClass="p-datatable-gridlines p-datatable-striped" [value]="products"
+            [scrollable]="true" [(selection)]="selectedProduct1" dataKey="cod_producto"
+            [tableStyle]="{'min-width': '50rem'}">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Item</th>
+                <th>Factura</th>
+                <th>Código</th>
+                <th>Descripción</th>
+                <th>Precio base</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Descuento</th>
+                <th>Valor iva</th>
+                <th>Valor icui</th>
+                <th>Costo und</th>
+                <th>Precio venta</th>
+                <th>Total item</th>
+                <th>Acción</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowData>
+              <tr>
+                <td>{{rowData.id}}</td>
+                <td>{{rowData.num_factura}}</td>
+                <td>{{rowData.cod_producto}}</td>
+                <td>{{rowData.descripcion}}</td>
+                <td>{{rowData.precio_unitario | currency}}</td>
+                <td>{{rowData.cantidad}}</td>
+                <td>{{rowData.subtotal | currency}}</td>
+                <td>{{rowData.total_descuento | currency}}</td>
+                <td>{{rowData.total_iva | currency}}</td>
+                <td>{{rowData.total_icui | currency}}</td>
+                <td>{{rowData.costo_unidad | currency}}</td>
+                <td>{{rowData.precio_venta | currency}}</td>
+                <td>{{rowData.total_compras | currency}}</td>
+                <td>
+                  <button pButton pRipple type="button" icon="pi pi-trash"
+                    class="p-button-rounded p-button-text p-button-plain p-button-sm p-button2"
+                    (click)="funct_elimina_item_compras(rowData.id);"></button>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-detalle-f">
+    <div class="row">
+      <div class="col-3">
+        <span>
+          Subtotal: {{sub_total_item_fact | currency}}
+        </span>
+      </div>
+      <div class="col-3">
+        <span>
+          Descuento: {{total_item_desc | currency}}
+        </span>
+      </div>
+      <div class="col-2">
+        <span>
+          Iva: {{total_item_iva | currency}}
+        </span>
+      </div>
+      <div class="col-2">
+        <span>
+          Icui: {{total_item_icui | currency}}
+        </span>
+      </div>
+      <div class="col-2">
+        <span>
+          Total: {{total_item_factura | currency}}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-button">
+    <div class="item">
+      <form [formGroup]="formCompras5">
+        <p-dropdown #varios class="dropdown-w mi-dropdown" [options]="option_inventario" optionValue="code"
+          optionLabel="name" [showClear]="true" formControlName="optCompras" styleClass="mi-dropdown"
+          placeholder="¿Actualiza inventario?"></p-dropdown>
+      </form>
+    </div>
+    <div class="item">
+      <p-button icon="pi pi-times-circle" label="Salir" styleClass="p-button-help" class="mi-boton"
+        (click)="display = false"></p-button>
+    </div>
+    <div class="item">
+      <p-button icon="pi pi-save" [disabled]="habilitado" label="Guardar" styleClass="p-button-success" class="mi-boton"
+        (click)="funct_registra_compras_historico();"></p-button>
+    </div>
+  </div>
+</p-dialog>

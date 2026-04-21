@@ -1,0 +1,52 @@
+<p-dialog header="Otras ventas:" [(visible)]="visible" styleClass="mi-dialogo" [modal]="true">
+
+  <div class="row">
+    <div class="col-2">
+      <form [formGroup]="data" (ngSubmit)="functRetornaProducto()">
+        <label for="codigoProd" class="block">Digite código</label>
+        <input #codigoProd type="text" pInputText class="p-inputtext-sm" [style]="{'width':'8vw','height':'5vh'}"
+          formControlName="dlCodProducto" autofocus autocomplete="off">
+      </form>
+    </div>
+    <div class="col-10"></div>
+  </div>
+  <hr>
+  <form [formGroup]="data2">
+    <div class="row field">
+      <div class="col-2 field">
+        <label for="inputText1" class="block">Código</label>
+        <input #inputText1 type="text" pInputText formControlName="codProd"
+          [style]="{'width':'100%','height':'5vh','background-color':'lightgray'}" readonly="true">
+      </div>
+      <div class="col-4 field">
+        <label for="inputText2" class="block">Descripción</label>
+        <input #inputText2 type="text" pInputText formControlName="descripcion"
+          [style]="{'width':'100%','height':'5vh','background-color':'lightgray'}" readonly="true">
+      </div>
+      <div class="col-2 field">
+        <label for="inputText3" class="block">Existencia</label>
+        <input #inputText3 type="text" pInputText formControlName="existencia"
+          [style]="{'width':'100%','height':'5vh','background-color':'lightgray'}" readonly="true">
+      </div>
+      <div class="col-2 field">
+        <label for="inputText3" class="block">Cantidad</label>
+        <input #inputText4 type="text" pInputText formControlName="cant"
+          [style]="{'width':'100%','height':'5vh','background-color':'lightgray'}" readonly="true">
+      </div>
+      <div class="col-2 field">
+        <label for="inputText4" class="block">Agregue total</label>
+        <input #inputText4 type="text" pInputText formControlName="precio_venta"
+          [style]="{'width':'100%','height':'5vh'}" (keydown.enter)="functRegistraVenta();">
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-12">
+        <div class="flex btn-position">
+          <p-button label="Cerrar" icon="pi pi-times-circle" (click)="visible = false" severity="help"
+            [style]="{height:'6vh'}" />
+        </div>
+      </div>
+    </div>
+  </form>
+
+</p-dialog>

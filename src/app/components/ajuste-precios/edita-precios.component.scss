@@ -1,0 +1,95 @@
+  /* Estilos adicionales para pantallas pequeñas (hasta 1366px de ancho) */
+  @media screen and (max-width: 1366px) {
+    .div-conten {
+      border-radius: 5px;
+      width: 325px;
+      height: 68vh;
+      margin-left: 7px;
+      margin-top: 10px;
+      padding: 25px;
+      background: #4568DC;
+      /* fallback for old browsers */
+      background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+      /* Chrome 10-25, Safari 5.1-6 */
+      background: linear-gradient(to bottom, #B06AB3, #4568DC);
+      /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    }
+  }
+
+  @media screen and (min-width: 1440px) {
+    .div-conten {
+      border-radius: 5px;
+      width: 325px;
+      height: 56vh;
+      margin-left: 7px;
+      margin-top: 10px;
+      padding: 25px;
+      background: #4568DC;
+      /* fallback for old browsers */
+      background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+      /* Chrome 10-25, Safari 5.1-6 */
+      background: linear-gradient(to bottom, #B06AB3, #4568DC);
+      /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    }
+  }
+
+
+  /* Estilos para pantallas medianas y pequeñas (hasta 1600px de ancho) */
+  @media screen and (min-width: 1600px) {
+    .div-conten {
+      border-radius: 5px;
+      width: 360px;
+      height: 56vh;
+      margin-left: 0px;
+      margin-top: 15px;
+      padding: 25px;
+      background: #4568DC;
+      /* fallback for old browsers */
+      background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+      /* Chrome 10-25, Safari 5.1-6 */
+      background: linear-gradient(to bottom, #B06AB3, #4568DC);
+      /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    }
+  }
+
+  /* Estilos para pantallas medianas y pequeñas (hasta 1600px de ancho) */
+  @media screen and (min-width: 1920px) {
+    .div-conten {
+      border-radius: 5px;
+      width: 425px;
+      height: 45vh;
+      margin-left: 0px;
+      margin-top: 15px;
+      padding: 25px;
+      background: #4568DC;
+      /* fallback for old browsers */
+      background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+      /* Chrome 10-25, Safari 5.1-6 */
+      background: linear-gradient(to bottom, #B06AB3, #4568DC);
+      /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    }
+  }
+
+  span {
+    color: white
+  }
+
+  label {
+    color: white;
+    font-size: 14px;
+  }
+
+  p {
+    color: white;
+    font: bold;
+    font-size: 18px;
+  }
+
+  .spacing {
+    margin-top: 20px;
+  }
+
+  .btn-position {
+    float: inline-end;
+    margin-top: 25px;
+  }

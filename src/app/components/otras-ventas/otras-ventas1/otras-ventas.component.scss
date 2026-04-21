@@ -1,0 +1,108 @@
+/* Estilos adicionales para pantallas pequeñas (hasta 1366px de ancho) */
+@media screen and (max-width: 1366px) {
+  :host ::ng-deep .p-dialog {
+    width: 70% !important;
+    height: 54vh !important;
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-header {
+    color: white;
+    background: #1e3c72;
+    background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+    background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-content {
+    background: #1e3c72;
+  }
+
+  .btn-position {
+    text-align: right;
+  }
+
+}
+
+@media screen and (min-width: 1440px) {
+  :host ::ng-deep .p-dialog {
+    width: 70% !important;
+    height: 45vh !important;
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-header {
+    color: white;
+    background: #1e3c72;
+    background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+    background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-content {
+    background: #1e3c72;
+  }
+
+  .btn-position {
+    text-align: right;
+  }
+
+}
+
+
+/* Estilos para pantallas medianas y pequeñas (hasta 1600px de ancho) */
+@media screen and (min-width: 1600px) {
+  :host ::ng-deep .p-dialog {
+    width: 70% !important;
+    height: 46vh !important;
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-header {
+    color: white;
+    background: #1e3c72;
+    background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+    background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-content {
+    background: #1e3c72;
+  }
+
+  .btn-position {
+    text-align: right;
+  }
+
+}
+
+/* Estilos para pantallas medianas y pequeñas (hasta 1600px de ancho) */
+@media screen and (min-width: 1920px) {
+  :host ::ng-deep .p-dialog {
+    width: 70% !important;
+    height: 40vh !important;
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-header {
+    color: white;
+    background: #1e3c72;
+    background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+    background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+  }
+
+  ::ng-deep .mi-dialogo .p-dialog-content {
+    background: #1e3c72;
+  }
+
+  .btn-position {
+    text-align: right;
+  }
+
+}
+
+.card {
+  background: white;
+  border-radius: 5px;
+  width: 100%;
+  height: 17vh;
+  padding: 10px;
+}
+
+hr,
+label {
+  color: white;
+}

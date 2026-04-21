@@ -1,0 +1,25 @@
+<p-toast></p-toast>
+<div class="container-fluid">
+    <div class="div-conten grid p-fluid">
+        <p>Crear apertura de caja:</p>
+        <span class="pi pi-calendar-times"> Apertura actual:
+            {{fecha_actual | date:'yyyy-MM-dd'}}
+        </span>
+        <span class="pi pi-user mt-2"> Usuario conectado:
+            {{user}}
+        </span>
+        <div class="row btn-position">
+            <div class="field col-12 md:col-3">
+                <form [formGroup]="formId">
+                    <label for="integeronly">Ingrese total base de caja</label>
+                    <p-inputNumber inputId="integeronly" formControlName="base"></p-inputNumber>
+                </form>
+            </div>
+            <br>
+            <div class="field col-12 md:col-3 mt-3">
+                <button pButton pRipple type="button" label="Generar apertura de caja" icon="pi pi-print" iconPos="left"
+                    class="p-button-success" (click)="funcAperturaCaja();"></button>
+            </div>
+        </div>
+    </div>
+</div>

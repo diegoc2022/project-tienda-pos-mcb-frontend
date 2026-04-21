@@ -1,0 +1,571 @@
+@media screen and (max-width: 1366px) {
+    :host ::ng-deep .mi-dialogo .p-dialog {
+        width: 99.5% !important;
+        min-height: 99.5vh !important;
+        z-index: 1000 !important;
+    }
+
+    ::ng-deep .mi-dialogo .p-dialog-header {
+        color: white;
+        background: #1e3c72;
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+        background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+    }
+
+    ::ng-deep .mi-dialogo .p-dialog-content {
+        background: #1e3c72;
+    }
+
+    :host ::ng-deep .p-datatable {
+        max-width: 100%; // Establece el ancho máximo
+        max-height: 399px;
+        overflow-x: auto; // Habilita el desplazamiento horizontal       
+    }
+
+    .div-content-1 {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 10px;
+    }
+
+    .item-2 {
+        margin: 0 !important;
+    }
+
+    .item-3 {
+        margin: 0 !important;
+    }
+
+    .mi-input {
+        width: 12vw;
+        max-height: 6vh;
+    }
+
+    .mi-input-2 {
+        width: 30vw;
+        height: 6vh;
+    }
+
+    .mi-input-3 {
+        width: 10vw;
+        height: 6vh;
+    }
+
+    :host ::ng-deep .mi-numero {
+        width: 12vw !important;
+        flex: 0 0 auto !important;
+    }
+
+    :host ::ng-deep .mi-numero .p-inputnumber {
+        width: 12vw !important;
+        max-height: 6vh !important;
+    }
+
+    :host ::ng-deep .mi-numero input {
+        width: 12vw !important;
+    }
+
+    :host ::ng-deep .mi-dropdown2 {
+        width: 20vw !important;
+        height: 6vh;
+    }
+
+    .content-center {
+        width: 100%;
+        background: #d4d4d4;
+        height: 65vh;
+    }
+
+    .div-container {
+        border: 2px solid #d4d4d4;
+        border-radius: 5px;
+        padding: 20px;
+        width: 70vw;
+        min-height: 90.5vh;
+        margin-left: -8px;
+        margin-top: 5px;
+        background: #4568DC;
+        /* fallback for old browsers */
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+        /* Chrome 10-25, Safari 5.1-6 */
+        background: linear-gradient(to bottom, #B06AB3, #4568DC);
+    }
+
+
+    .div-detalle-f {
+        border-radius: 5px;
+        padding-right: 10px;
+        margin-top: 5px;
+        width: 100%;
+        height: 30px;
+        align-items: center;
+        background: #4568DC;
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+        background: linear-gradient(to bottom, #B06AB3, #4568DC);
+    }
+
+    :host ::ng-deep .mi-dropdown {
+        width: 260px !important;
+        height: 43px;
+    }
+
+    :host ::ng-deep .mi-boton .p-button {
+        width: 10vw !important;
+        max-height: 40px !important;
+    }
+
+    .content-button {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 20px;
+        height: 10vh;
+    }
+
+    .item {
+        margin: 0 !important;
+    }
+
+    .mt-element {
+        margin-top: -2px;
+    }
+
+    hr {
+        color: white;
+        border: 2px solid;
+        margin-top: 5px;
+    }
+
+    :host ::ng-deep .p-datatable {
+        max-width: 100%; // Establece el ancho máximo
+        max-height: 63vh;
+        overflow-x: auto; // Habilita el desplazamiento horizontal       
+    }
+}
+
+
+@media screen and (min-width: 1600px) {
+    :host ::ng-deep .mi-dialogo .p-dialog {
+        width: 100% !important;
+        min-height: 99vh !important;
+        z-index: 1000 !important;
+    }
+
+    ::ng-deep .mi-dialogo .p-dialog-header {
+        color: white;
+        background: #1e3c72;
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+        background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+    }
+
+    ::ng-deep .mi-dialogo .p-dialog-content {
+        background: #1e3c72;
+    }
+
+    :host ::ng-deep .p-datatable {
+        max-width: 100%; // Establece el ancho máximo
+        max-height: 399px;
+        overflow-x: auto; // Habilita el desplazamiento horizontal       
+    }
+
+    .div-content-1 {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 10px;
+    }
+
+    .item-2 {
+        margin: 0 !important;
+    }
+
+    .item-3 {
+        margin: 0 !important;
+    }
+
+    .mi-input {
+        width: 12vw;
+        height: 5vh;
+    }
+
+    .mi-input-2 {
+        width: 30vw;
+        height: 5vh;
+    }
+
+    .mi-input-3 {
+        width: 12vw;
+        height: 5vh;
+    }
+
+
+    :host ::ng-deep .mi-numero {
+        width: 11vw !important;
+        flex: 0 0 auto !important;
+    }
+
+    :host ::ng-deep .mi-numero .p-inputnumber {
+        width: 11vw !important;
+        max-height: 5vh !important;
+    }
+
+    :host ::ng-deep .mi-numero input {
+        width: 11vw !important;
+    }
+
+    :host ::ng-deep .mi-dropdown2 {
+        width: 20vw !important;
+        height: 5vh;
+    }
+
+    .content-center {
+        width: 100%;
+        background: #d4d4d4;
+        min-height: 67vh;
+    }
+
+    .div-container {
+        border: 2px solid #d4d4d4;
+        border-radius: 5px;
+        padding: 20px;
+        width: 62vw;
+        min-height: 91.8vh;
+        margin-left: -8px;
+        margin-top: 5px;
+        background: #4568DC;
+        /* fallback for old browsers */
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+        /* Chrome 10-25, Safari 5.1-6 */
+        background: linear-gradient(to bottom, #B06AB3, #4568DC);
+        /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    }
+
+    .div-dialogo {
+        border-radius: 5px;
+        width: 100%;
+        height: 400px;
+        padding-left: 10px;
+        padding-right: 10px;
+        background: #4568DC;
+        /* fallback for old browsers */
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+        /* Chrome 10-25, Safari 5.1-6 */
+        background: linear-gradient(to bottom, #B06AB3, #4568DC);
+        /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+    }
+
+    .div-detalle-f {
+        border-radius: 5px;
+        padding: 5px;
+        margin-top: 5px;
+        width: 100%;
+        height: 35px;
+        background: #4568DC;
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+        background: linear-gradient(to bottom, #B06AB3, #4568DC);
+    }
+
+    :host ::ng-deep .mi-dropdown {
+        width: 260px !important;
+        height: 43px;
+    }
+
+    :host ::ng-deep .mi-boton .p-button {
+        width: 8vw !important;
+        max-height: 40px !important;
+    }
+
+    .content-button {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 20px;
+        height: 11vh;
+    }
+
+    .item {
+        margin: 0 !important;
+    }
+
+    .mt-element {
+        margin-top: 10px;
+        text-align: right !important;
+    }
+
+    hr {
+        color: white;
+        border: 2px solid;
+        margin-top: 15px;
+    }
+
+    :host ::ng-deep .p-datatable {
+        max-width: 100%; // Establece el ancho máximo
+        max-height: 65vh;
+        overflow-x: auto; // Habilita el desplazamiento horizontal       
+    }
+
+}
+
+@media screen and (min-width: 1920px) {
+    :host ::ng-deep .mi-dialogo .p-dialog {
+        width: 100% !important;
+        min-height: 98.5vh !important;
+        z-index: 1000 !important;
+    }
+
+    ::ng-deep .mi-dialogo .p-dialog-header {
+        color: white;
+        background: #1e3c72;
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #1e3c72);
+        background: linear-gradient(to bottom, #B06AB3, #1e3c72);
+    }
+
+    ::ng-deep .mi-dialogo .p-dialog-content {
+        background: #1e3c72;
+    }
+
+    :host ::ng-deep .p-datatable {
+        max-width: 100%; // Establece el ancho máximo
+        max-height: 399px;
+        overflow-x: auto; // Habilita el desplazamiento horizontal       
+    }
+
+    .div-content-1 {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 10px;
+    }
+
+    .item-2 {
+        margin: 0 !important;
+    }
+
+    .item-3 {
+        margin: 0 !important;
+    }
+
+    .mi-input {
+        width: 12vw;
+        height: 5vh;
+    }
+
+    .mi-input-2 {
+        width: 30vw;
+        height: 5vh;
+    }
+
+    .mi-input-3 {
+        width: 12vw;
+        height: 5vh;
+    }
+
+
+    :host ::ng-deep .mi-numero {
+        width: 11vw !important;
+        flex: 0 0 auto !important;
+    }
+
+    :host ::ng-deep .mi-numero .p-inputnumber {
+        width: 11vw !important;
+        max-height: 5vh !important;
+    }
+
+    :host ::ng-deep .mi-numero input {
+        width: 11vw !important;
+    }
+
+    :host ::ng-deep .mi-dropdown2 {
+        width: 20vw !important;
+        height: 5vh;
+    }
+
+    .content-center {
+        width: 100%;
+        background: #d4d4d4;
+        height: 73vh;
+    }
+
+    .div-container {
+        border: 2px solid #d4d4d4;
+        border-radius: 5px;
+        padding: 20px;
+        width: 62vw;
+        min-height: 92vh;
+        margin-left: -8px;
+        margin-top: 5px;
+        background: #4568DC;
+        /* fallback for old browsers */
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+        /* Chrome 10-25, Safari 5.1-6 */
+        background: linear-gradient(to bottom, #B06AB3, #4568DC);
+        /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    }
+
+    .div-dialogo {
+        border-radius: 5px;
+        width: 100%;
+        height: 400px;
+        padding-left: 10px;
+        padding-right: 10px;
+        background: #4568DC;
+        /* fallback for old browsers */
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+        /* Chrome 10-25, Safari 5.1-6 */
+        background: linear-gradient(to bottom, #B06AB3, #4568DC);
+        /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+    }
+
+    .div-detalle-f {
+        border-radius: 5px;
+        padding: 5px;
+        margin-top: 5px;
+        width: 100%;
+        height: 35px;
+        background: #4568DC;
+        background: -webkit-linear-gradient(to bottom, #B06AB3, #4568DC);
+        background: linear-gradient(to bottom, #B06AB3, #4568DC);
+    }
+
+    :host ::ng-deep .mi-dropdown {
+        width: 260px !important;
+        height: 43px;
+    }
+
+    :host ::ng-deep .mi-boton .p-button {
+        width: 7vw !important;
+        max-height: 40px !important;
+    }
+
+    .content-button {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 20px;
+        height: 8vh;
+    }
+
+    .item {
+        margin: 0 !important;
+    }
+
+    .mt-element {
+        margin-top: 10px;
+        text-align: right !important;
+    }
+
+    hr {
+        color: white;
+        border: 2px solid;
+        margin-top: 15px;
+    }
+
+    :host ::ng-deep .p-datatable {
+        max-width: 100%; // Establece el ancho máximo
+        max-height: 72vh;
+        overflow-x: auto; // Habilita el desplazamiento horizontal       
+    }
+
+}
+
+.custom-table {
+    padding: 2px;
+    left: 5px;
+}
+
+.custom-table td {
+    background-color: #007ad9;
+    /* Cambia el color de fondo del encabezado */
+    color: white;
+    /* Cambia el color del texto */
+}
+
+.custom-table tH {
+    background-color: #d4d4d4;
+    /* Cambia el color de fondo del encabezado */
+    color: black;
+    /* Cambia el color del texto */
+    height: 5px;
+
+}
+
+.custom-table tr {
+    height: 10px;
+    /* Cambia este valor a la altura deseada */
+    border: 1px solid white;
+    /* Cambia el borde */
+}
+
+.centered {
+    text-align: center;
+    /* Centra el texto horizontalmente */
+    vertical-align: middle;
+    /* Centra el texto verticalmente */
+}
+
+h6 {
+    color: white;
+    font-size: 20px;
+}
+
+
+
+.button-w {
+    width: 100px;
+    float: inline-end;
+    margin-right: 40px;
+
+}
+
+span {
+    color: white
+}
+
+label {
+    color: white;
+    font-size: 14px;
+}
+
+p {
+    color: white;
+    font: bold;
+    font-size: 18px;
+}
+
+:host ::ng-deep .p-button2 {
+    border-radius: 3px;
+    margin-right: .2rem;
+    color: white;
+    border-radius: 5px;
+    width: 5px;
+    height: 25px;
+}
+
+.label-title {
+    color: black;
+}
+
+::ng-deep .mi-dropdown .p-dropdown {
+    border: 1px solid blue !important;
+}

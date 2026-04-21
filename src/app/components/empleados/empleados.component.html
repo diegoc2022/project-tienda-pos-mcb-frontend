@@ -1,0 +1,67 @@
+<p-toast></p-toast>
+<div class="container-fluid">
+  <div class="div-container">
+    <p>Nuevo empleado:</p>
+    <hr>
+    <form [formGroup]="data">
+      <div class="row mt-3">
+        <div class="field col-4">
+          <label for="titulo">Cédula empleado:</label>
+          <input #nit type="text" [style]="{'width':'27vw','height':'5vh'}" pInputText formControlName="cedula"
+            (keyup.enter)="on_enter_codigo_empleado($event)">
+        </div>
+        <div class="field col-8"></div>
+      </div>
+      <div class="row">
+        <div class="field col-6">
+          <label for="titulo">Nombre empleado</label>
+          <input #proov type="text" [style]="{'width':'17vw','height':'5vh'}" pInputText formControlName="nombre"
+            (keyup.enter)="on_enter_nombre_empleado($event)">
+        </div>
+        <div class="field col-6"></div>
+      </div>
+      <div class="row">
+        <div class="field col-6">
+          <label for="titulo">Usuario</label>
+          <input #proov type="text" [style]="{'width':'17vw','height':'5vh'}" pInputText formControlName="usuario"
+            (keyup.enter)="on_enter_usuario($event)">
+        </div>
+        <div class="field col-6"></div>
+      </div>
+      <div class="row">
+        <div class="field col-6">
+          <label for="titulo">Dirección</label>
+          <input #dir type="text" pInputText [style]="{'width':'27vw','height':'5vh'}" formControlName="dirEmp"
+            (keyup.enter)="on_enter_dir_empleado($event)">
+        </div>
+        <div class="field col-6"></div>
+      </div>
+      <div class="row">
+        <div class="field col-6">
+          <label for="titulo">Teléfono</label>
+          <input #tel type="text" pInputText [style]="{'width':'20vw','height':'5vh'}" formControlName="telEmp"
+            (keyup.enter)="on_enter_tel_empleado($event)">
+        </div>
+        <div class="field col-6"></div>
+      </div>
+      <div class="row">
+        <div class="field col-6">
+          <label for="titulo">Ciudad</label>
+          <p-dropdown #dropdown class="dropdown-w" [(ngModel)]="seleccionado" placeholder="Elija ciudad"
+            [options]="options" optionValue="value" optionLabel="nombre" [showClear]="true"
+            [style]="{'width':'20vw',height:'6vh'}" formControlName="ciudad"></p-dropdown>
+        </div>
+        <div class="field col-6"></div>
+      </div>
+      <hr>
+      <div class="row mt-2">
+        <div class="field col-8"></div>
+        <div class="field col-1">
+          <button pButton pRipple type="button" icon="pi pi-save" label="Guardar" [style]="{'width':'10vw'}"
+            class="p-button-success" (click)="funct_registra_empleados();"></button>
+        </div>
+        <div class="field col-3"></div>
+      </div>
+    </form>
+  </div>
+</div>
